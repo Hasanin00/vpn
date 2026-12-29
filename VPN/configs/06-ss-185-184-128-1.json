@@ -1,0 +1,89 @@
+{
+ "log": {
+  "loglevel": "warning"
+ },
+ "inbounds": [
+  {
+   "listen": "127.0.0.1",
+   "port": 10809,
+   "protocol": "http",
+   "settings": {
+    "allowTransparent": false
+   }
+  },
+  {
+   "listen": "127.0.0.1",
+   "port": 10808,
+   "protocol": "socks",
+   "settings": {
+    "udp": true
+   },
+   "sniffing": {
+    "enabled": true,
+    "destOverride": [
+     "http",
+     "tls",
+     "quic"
+    ]
+   }
+  }
+ ],
+ "outbounds": [
+  {
+   "protocol": "shadowsocks",
+   "settings": {
+    "servers": [
+     {
+      "address": "185.184.128.1",
+      "port": 22,
+      "method": "chacha20-ietf-poly1305",
+      "password": "YxcLKKJQXxQYojaF"
+     }
+    ]
+   },
+   "tag": "proxy"
+  },
+  {
+   "protocol": "freedom",
+   "tag": "direct"
+  }
+ ],
+ "routing": {
+  "domainStrategy": "OnDemand",
+  "rules": [
+   {
+    "type": "field",
+    "ip": [
+     "geoip:private",
+     "geoip:ru"
+    ],
+    "outboundTag": "direct"
+   },
+   {
+    "type": "field",
+    "domain": [
+     "domain:ru",
+     "domain:su",
+     "domain:рф",
+     "domain:kinopoisk.ru",
+     "domain:yandex.ru",
+     "domain:yandex.net",
+     "domain:vk.com",
+     "domain:mail.ru",
+     "domain:sberbank.ru",
+     "domain:gosuslugi.ru",
+     "domain:wildberries.ru",
+     "domain:ozon.ru",
+     "regexp:\\.(ru|su|рф)$"
+    ],
+    "outboundTag": "direct"
+   }
+  ]
+ },
+ "dns": {
+  "servers": [
+   "1.1.1.1",
+   "8.8.8.8"
+  ]
+ }
+}
