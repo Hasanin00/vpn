@@ -1,0 +1,103 @@
+{
+ "log": {
+  "loglevel": "warning"
+ },
+ "inbounds": [
+  {
+   "listen": "127.0.0.1",
+   "port": 10809,
+   "protocol": "http",
+   "settings": {
+    "allowTransparent": false
+   }
+  },
+  {
+   "listen": "127.0.0.1",
+   "port": 10808,
+   "protocol": "socks",
+   "settings": {
+    "udp": true
+   },
+   "sniffing": {
+    "enabled": true,
+    "destOverride": [
+     "http",
+     "tls",
+     "quic"
+    ]
+   }
+  }
+ ],
+ "outbounds": [
+  {
+   "protocol": "vmess",
+   "settings": {
+    "vnext": [
+     {
+      "address": "202.50.253.78",
+      "port": 11371,
+      "users": [
+       {
+        "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
+        "alterId": 0,
+        "security": "auto"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "tls",
+    "tlsSettings": {
+     "serverName": "202.50.253.78",
+     "allowInsecure": true,
+     "fingerprint": "chrome"
+    }
+   },
+   "tag": "proxy"
+  },
+  {
+   "protocol": "freedom",
+   "tag": "direct"
+  }
+ ],
+ "routing": {
+  "domainStrategy": "OnDemand",
+  "rules": [
+   {
+    "type": "field",
+    "ip": [
+     "geoip:private",
+     "geoip:ru"
+    ],
+    "outboundTag": "direct"
+   },
+   {
+    "type": "field",
+    "domain": [
+     "domain:ru",
+     "domain:su",
+     "domain:рф",
+     "domain:kinopoisk.ru",
+     "domain:yandex.ru",
+     "domain:yandex.net",
+     "domain:vk.com",
+     "domain:mail.ru",
+     "domain:sberbank.ru",
+     "domain:gosuslugi.ru",
+     "domain:wildberries.ru",
+     "domain:ozon.ru",
+     "regexp:\\.(ru|su|рф)$"
+    ],
+    "outboundTag": "direct"
+   }
+  ]
+ },
+ "dns": {
+  "servers": [
+   "1.1.1.1",
+   "8.8.8.8"
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+*.log
+xray.exe
+geoip.dat
+geosite.dat
